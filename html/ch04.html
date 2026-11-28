@@ -7838,6 +7838,66 @@ a.anchor-link {
 </div>
 </div>
 </div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4d47c029">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sudachipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">tokenizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sudachipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">dictionary</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">メロスは激怒した。</span>
+<span class="s2">必ず、かの邪智暴虐の王を除かなければならぬと決意した。</span>
+<span class="s2">メロスには政治がわからぬ。</span>
+<span class="s2">メロスは、村の牧人である。</span>
+<span class="s2">笛を吹き、羊と遊んで暮して来た。</span>
+<span class="s2">けれども邪悪に対しては、人一倍に敏感であった。</span>
+<span class="s2">"""</span>
+
+<span class="c1"># 初始化分词器</span>
+<span class="n">tokenizer_obj</span> <span class="o">=</span> <span class="n">dictionary</span><span class="o">.</span><span class="n">Dictionary</span><span class="p">()</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
+
+<span class="c1"># 选择切分模式：A（短单位）、B（中单位）、C（长单位，类似专有名词合并）</span>
+<span class="n">mode</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">Tokenizer</span><span class="o">.</span><span class="n">SplitMode</span><span class="o">.</span><span class="n">C</span>
+
+<span class="n">tokens</span> <span class="o">=</span> <span class="n">tokenizer_obj</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">part_of_speech</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'動詞'</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">surface</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>し
+除か
+なら
+し
+わから
+ある
+吹き
+遊ん
+暮し
+来
+対し
+あっ
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5fd1d613-8375-4837-b534-a01451eddf98">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7846,6 +7906,66 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="31.-%E5%8B%95%E8%A9%9E%E3%81%AE%E5%8E%9F%E5%BD%A2">31. 動詞の原形<a class="anchor-link" href="#31.-%E5%8B%95%E8%A9%9E%E3%81%AE%E5%8E%9F%E5%BD%A2">¶</a></h2><p>文章<code>text</code>に含まれる動詞と、その原形をすべて表示せよ。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11f25ad1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sudachipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">tokenizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sudachipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">dictionary</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">メロスは激怒した。</span>
+<span class="s2">必ず、かの邪智暴虐の王を除かなければならぬと決意した。</span>
+<span class="s2">メロスには政治がわからぬ。</span>
+<span class="s2">メロスは、村の牧人である。</span>
+<span class="s2">笛を吹き、羊と遊んで暮して来た。</span>
+<span class="s2">けれども邪悪に対しては、人一倍に敏感であった。</span>
+<span class="s2">"""</span>
+
+<span class="c1"># 初始化分词器</span>
+<span class="n">tokenizer_obj</span> <span class="o">=</span> <span class="n">dictionary</span><span class="o">.</span><span class="n">Dictionary</span><span class="p">()</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
+
+<span class="c1"># 选择切分模式：A（短单位）、B（中单位）、C（长单位，类似专有名词合并）</span>
+<span class="n">mode</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">Tokenizer</span><span class="o">.</span><span class="n">SplitMode</span><span class="o">.</span><span class="n">C</span>
+
+<span class="n">tokens</span> <span class="o">=</span> <span class="n">tokenizer_obj</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">part_of_speech</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'動詞'</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">dictionary_form</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>する
+除く
+なる
+する
+わかる
+ある
+吹く
+遊ぶ
+暮す
+来る
+対する
+ある
+</pre>
+</div>
 </div>
 </div>
 </div>
@@ -7860,6 +7980,60 @@ a.anchor-link {
 </div>
 </div>
 </div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e45ca1df">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sudachipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">tokenizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sudachipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">dictionary</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">メロスは激怒した。</span>
+<span class="s2">必ず、かの邪智暴虐の王を除かなければならぬと決意した。</span>
+<span class="s2">メロスには政治がわからぬ。</span>
+<span class="s2">メロスは、村の牧人である。</span>
+<span class="s2">笛を吹き、羊と遊んで暮して来た。</span>
+<span class="s2">けれども邪悪に対しては、人一倍に敏感であった。</span>
+<span class="s2">"""</span>
+
+<span class="c1"># 初始化分词器</span>
+<span class="n">tokenizer_obj</span> <span class="o">=</span> <span class="n">dictionary</span><span class="o">.</span><span class="n">Dictionary</span><span class="p">()</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
+
+<span class="c1"># 选择切分模式：A（短单位）、B（中单位）、C（长单位，类似专有名词合并）</span>
+<span class="n">mode</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">Tokenizer</span><span class="o">.</span><span class="n">SplitMode</span><span class="o">.</span><span class="n">C</span>
+
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">tokenizer_obj</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tokens</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">part_of_speech</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'名詞'</span> 
+            <span class="ow">and</span> <span class="n">tokens</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">surface</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'の'</span>
+            <span class="ow">and</span> <span class="n">tokens</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">part_of_speech</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'名詞'</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="k">break</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>必ず、かの邪智暴虐の王を除かなければならぬと決意した。
+メロスは、村の牧人である。
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7cac9c74-cd83-42d3-8cde-a4a0f4200094">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7868,6 +8042,67 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="33.-%E4%BF%82%E3%82%8A%E5%8F%97%E3%81%91%E8%A7%A3%E6%9E%90">33. 係り受け解析<a class="anchor-link" href="#33.-%E4%BF%82%E3%82%8A%E5%8F%97%E3%81%91%E8%A7%A3%E6%9E%90">¶</a></h2><p>文章<code>text</code>に係り受け解析を適用し、係り元と係り先のトークン（形態素や文節などの単位）をタブ区切り形式ですべて抽出せよ。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=139bfeff">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ginza</span><span class="w"> </span><span class="kn">import</span> <span class="n">bunsetu_head_tokens</span><span class="p">,</span> <span class="n">phrase</span><span class="p">,</span> <span class="n">lemma_</span><span class="p">,</span> <span class="n">sub_phrases</span><span class="p">,</span><span class="n">is_not_stop</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
+<span class="n">nlp</span> <span class="o">=</span> <span class="n">spacy</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"ja_ginza_electra"</span><span class="p">)</span>  <span class="c1"># GiNZAモデルの読み込み</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+<span class="n">frames</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># 依存関係の出現頻度を格納</span>
+<span class="n">sentences</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>  <span class="c1"># 重複文検出用のset</span>
+
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>  <span class="c1"># 一行ごとに</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="n">nlp</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">())</span>  <span class="c1"># 解析を実行し</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="k">continue</span>
+
+    <span class="k">for</span> <span class="n">sent</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">sents</span><span class="p">:</span>  <span class="c1"># 文単位でループ</span>
+        <span class="k">if</span> <span class="n">sent</span><span class="o">.</span><span class="n">text</span> <span class="ow">in</span> <span class="n">sentences</span><span class="p">:</span>
+            <span class="k">continue</span>  <span class="c1"># 重複文はスキップ</span>
+        <span class="n">sentences</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sent</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">bunsetu_head_tokens</span><span class="p">(</span><span class="n">sent</span><span class="p">):</span>  <span class="c1"># 文節主辞トークンのうち</span>
+            <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">pos_</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"ADJ"</span><span class="p">,</span> <span class="s2">"VERB"</span><span class="p">}:</span>
+                <span class="k">continue</span>  <span class="c1"># 述語以外はスキップ</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">phrase</span><span class="p">(</span><span class="n">lemma_</span><span class="p">)(</span><span class="n">t</span><span class="p">)</span>  <span class="c1"># 述語とその格要素(主語・目的語相当)の句を集める</span>
+            <span class="n">dep_phrases</span> <span class="o">=</span> <span class="n">sub_phrases</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">phrase</span><span class="p">(</span><span class="n">lemma_</span><span class="p">),</span> <span class="n">is_not_stop</span><span class="p">)</span>
+            <span class="n">subj</span> <span class="o">=</span> <span class="p">[</span><span class="n">phrase</span> <span class="k">for</span> <span class="n">dep</span><span class="p">,</span> <span class="n">phrase</span> <span class="ow">in</span> <span class="n">dep_phrases</span> <span class="k">if</span> <span class="n">dep</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"nsubj"</span><span class="p">}]</span>
+            <span class="n">obj</span>  <span class="o">=</span> <span class="p">[</span><span class="n">phrase</span> <span class="k">for</span> <span class="n">dep</span><span class="p">,</span> <span class="n">phrase</span> <span class="ow">in</span> <span class="n">dep_phrases</span> <span class="k">if</span> <span class="n">dep</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"obj"</span><span class="p">,</span> <span class="s2">"iobj"</span><span class="p">}]</span>
+            <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">subj</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">obj</span><span class="p">:</span>
+                    <span class="n">frames</span><span class="p">[(</span><span class="n">s</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">v</span><span class="p">)]</span> <span class="o">+=</span> <span class="mi">1</span>  <span class="c1"># 格要素と述語の組み合わせをカウント</span>
+
+<span class="k">for</span> <span class="n">frame</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">frames</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="o">-</span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+  <span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="o">*</span><span class="n">frame</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># 出現頻度の高い順に表示</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>/Users/tora/Desktop/InabaLab/nlp100/.venv/lib/python3.14/site-packages/tqdm/auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+A new version of the following files was downloaded from https://huggingface.co/megagonlabs/transformers-ud-japanese-electra-base-ginza-v5.3:
+- modeling.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+</pre>
+</div>
 </div>
 </div>
 </div>
