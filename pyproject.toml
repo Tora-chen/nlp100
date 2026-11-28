@@ -1,0 +1,11 @@
+[project]
+name = "nlp100"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "ja-ginza-electra>=5.3.1",
+    "jupyter-book>=2.2.0",
+    "nltk>=3.10.4",
+]
